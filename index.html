@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>12 Stages of Eid Madness</title>
+    <meta name="description" content="Ultimate 12-stage Eid puzzle. Solve riddles, survive the glitch, and find the admin key.">
+    <style>
+        :root { --neon: #00ff41; --blood: #ff0000; --gold: #ffd700; }
+        body { margin: 0; height: 100vh; background: #000; color: white; font-family: 'Courier New', monospace; display: flex; justify-content: center; align-items: center; overflow: hidden; transition: 0.5s; }
+        #game-box { width: 400px; padding: 30px; border: 2px solid var(--neon); background: rgba(0,20,0,0.9); text-align: center; box-shadow: 0 0 20px var(--neon); position: relative; }
+        .hidden { display: none !important; }
+        input { background: #000; border: 1px solid var(--neon); color: var(--neon); padding: 10px; width: 80%; margin: 10px 0; outline: none; }
+        button { background: var(--neon); color: #000; border: none; padding: 10px 20px; cursor: pointer; font-weight: bold; margin-top: 10px; }
+        button:hover { background: #fff; box-shadow: 0 0 15px var(--neon); }
+        .glitch { animation: glitch 0.1s infinite; }
+        @keyframes glitch { 0% { transform: translate(2px,0); } 50% { transform: translate(-2px,2px); color: red; } 100% { transform: translate(0); } }
+        #progress { position: absolute; top: 5px; right: 10px; font-size: 12px; color: var(--neon); }
+        .mini-btn { width: 20px; height: 20px; display: inline-block; margin: 2px; cursor: pointer; border: 1px solid #444; }
+    </style>
+</head>
+<body>
+
+<div id="game-box">
+    <div id="progress">Stage: 1/12</div>
+    <h2 id="title">EID SECURITY CHECK</h2>
+    <p id="hint">Sawal 1: Eid ka chaand kahan hai?</p>
+    
+    <div id="interaction-area">
+        <div id="s1">
+            <button onclick="nextStage(2)">Aasman par</button>
+            <button onclick="alert('Wrong! Wo to pixels mein hai.')">TV par</button>
+        </div>
+
+        <div id="s2" class="hidden">
+            <p>Stage 2: Is box mein se 'Eid' dhoondo:</p>
+            <div style="font-size: 10px; opacity: 0.5;">Die Die Die Eid Die Die</div>
+            <input type="text" id="in2" placeholder="Type exactly what you see...">
+            <button onclick="checkStage2()">Submit</button>
+        </div>
+
+        <div id="s3" class="hidden">
+            <p class="glitch">Stage 3: Maut ya Eidi? (Type 'Eidi')</p>
+            <input type="text" id="in3">
+            <button onclick="checkStage3()">Confirm</button>
+        </div>
+
+        <div id="s4" class="hidden">
+            <p>Stage 4: Reverse mein 'MUBARAK' likho:</p>
+            <input type="text" id="in4">
+            <button onclick="checkStage4()">Enter</button>
+        </div>
+
+        <div id="s5" class="hidden">
+            <p>Stage 5: Don't click the RED button!</p>
+            <button style="background:red;" onclick="alert('Ha! Bola tha mat karo. Resetting stage...'); location.reload();">RED</button>
+            <button style="background:transparent; color:white; border:1px solid white;" onclick="nextStage(6)">The Other One</button>
+        </div>
+
+        <div id="s6" class="hidden">
+            <p>Stage 6: Agar 1 Bakra 4 paon ka hai, to 0 Bakre kitne paon ke?</p>
+            <input type="number" id="in6">
+            <button onclick="checkStage6()">Calculate</button>
+        </div>
+
+        <div id="s7" class="hidden">
+            <p>Stage 7: Is button ko pakar ke dikhao!</p>
+            <button id="runaway" onmouseover="moveBtn()" onclick="nextStage(8)">Click Me</button>
+        </div>
+
+        <div id="s8" class="hidden">
+            <p>Stage 8: 'Ajeeb' ka ulta kya hai? (Type it)</p>
+            <input type="text" id="in8">
+            <button onclick="checkStage8()">Check</button>
+        </div>
+
+        <div id="s9" class="hidden">
+            <p>Stage 9: Blood ka color kya hota hai? (Hex Code)</p>
+            <input type="text" id="in9" placeholder="#xxxxxx">
+            <button onclick="checkStage9()">Verify</button>
+        </div>
+
+        <div id="s10" class="hidden">
+            <p style="color:red">CRITICAL ERROR: ADMIN ACCESS REQUIRED</p>
+            <p>Stage 10: Enter Master Password</p>
+            <input type="password" id="adminPass">
+            <button onclick="checkAdmin()">LOGIN AS ADMIN</button>
+        </div>
+
+        <div id="s11" class="hidden">
+            <p>Stage 11: Sacrifice a file? (Type 'YES')</p>
+            <input type="text" id="in11">
+            <button onclick="nextStage(12)">SACRIFICE</button>
+        </div>
+
+        <div id="s12" class="hidden">
+            <h1 class="glitch" style="color:var(--gold)">EID MUBARAK!</h1>
+            <p>You survived the 12 stages of madness. Now go get some real Eidi! 🐐💰</p>
+            <button onclick="location.reload()">Play Again?</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    let current = 1;
+
+    function nextStage(num) {
+        document.getElementById('s' + (num-1)).classList.add('hidden');
+        document.getElementById('s' + num).classList.remove('hidden');
+        document.getElementById('progress').innerText = `Stage: ${num}/12`;
+        current = num;
+        
+        if(num === 3) document.body.style.background = "#110000";
+        if(num === 10) document.body.style.background = "#000";
+    }
+
+    function checkStage2() { if(document.getElementById('in2').value === 'Eid') nextStage(3); }
+    function checkStage3() { if(document.getElementById('in3').value.toLowerCase() === 'eidi') nextStage(4); }
+    function checkStage4() { if(document.getElementById('in4').value.toUpperCase() === 'KARABUM') nextStage(5); }
+    function checkStage6() { if(document.getElementById('in6').value == 0) nextStage(7); }
+    function checkStage8() { if(document.getElementById('in8').value === 'beeja') nextStage(9); }
+    function checkStage9() { if(document.getElementById('in9').value.toLowerCase() === '#ff0000') nextStage(10); }
+
+    function moveBtn() {
+        const btn = document.getElementById('runaway');
+        btn.style.position = 'absolute';
+        btn.style.left = Math.random() * 80 + '%';
+        btn.style.top = Math.random() * 80 + '%';
+    }
+
+    function checkAdmin() {
+        if(document.getElementById('adminPass').value === "Hamza0327@@") {
+            nextStage(11);
+        } else {
+            alert("WRONG! SYSTEM SELF-DESTRUCTING...");
+            location.reload();
+        }
+    }
+</script>
+
+</body>
+</html>
