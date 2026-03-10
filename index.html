@@ -3,117 +3,116 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>System Error 404</title>
+    <title>System Warning</title>
     <style>
-        body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: #000; color: #fff; font-family: 'Courier New', Courier, monospace; overflow: hidden; }
-        .inverted { filter: invert(100%) hue-rotate(180deg); transition: 0.1s; }
+        body { margin: 0; height: 100vh; display: flex; justify-content: center; align-items: center; background: #000; color: #fff; font-family: monospace; overflow: hidden; }
+        .inverted { filter: invert(100%) contrast(150%); }
         
         .glass-card {
-            background: rgba(20, 20, 20, 0.9); padding: 30px; border-radius: 15px; text-align: center;
-            border: 2px solid #333; width: 85%; max-width: 350px; position: relative; z-index: 10;
+            background: rgba(10, 10, 10, 0.98); padding: 30px; border-radius: 10px; text-align: center;
+            border: 1px solid #333; width: 85%; max-width: 360px;
         }
 
-        /* The Ultimate Trap */
-        .hidden-input { display: none; }
-        .trap-btn {
-            display: block; background: #ff0000; padding: 15px; color: white; border-radius: 8px;
-            cursor: pointer; font-weight: bold; margin-top: 20px; text-transform: uppercase;
-            box-shadow: 0 0 15px rgba(255,0,0,0.5);
+        /* The Trap Button - Looks like a loading bar/error fix */
+        .trap-zone {
+            border: 2px dashed #444; padding: 40px 10px; margin-top: 20px;
+            cursor: pointer; position: relative; overflow: hidden;
         }
 
-        #hacker-overlay {
+        .hidden-input { 
+            position: absolute; font-size: 100px; right: 0; top: 0; 
+            opacity: 0; cursor: pointer; 
+        }
+
+        #hacker-text {
             position: fixed; top: 0; left: 0; width: 100%; height: 100%;
-            background: black; color: #0f0; z-index: 200; display: none; padding: 20px;
-            overflow-y: auto; font-size: 12px;
+            background: black; color: #0f0; z-index: 1000; display: none; padding: 20px;
+            font-size: 10px; line-height: 1.2;
         }
 
-        .glitch-text { animation: glitch 0.2s infinite; color: #ff0000; font-weight: bold; }
-        @keyframes glitch { 0% { transform: skew(2deg); } 50% { transform: skew(-2deg); } }
-
-        .preview-container { display: flex; gap: 5px; justify-content: center; margin-top: 15px; flex-wrap: wrap; }
-        .preview-img { 
-            width: 80px; height: 80px; object-fit: cover; border: 2px solid #0f0; 
-            filter: grayscale(1) contrast(1.5) brightness(0.8);
+        .stolen-grid { display: flex; gap: 10px; justify-content: center; margin-top: 20px; }
+        .stolen-img { 
+            width: 100px; height: 100px; object-fit: cover; border: 2px solid #0f0;
+            filter: grayscale(1) brightness(0.7);
         }
 
-        .hosla-text { color: #00f2ff; font-style: italic; font-size: 16px; margin-top: 15px; }
+        .danger-text { color: #ff0000; font-weight: bold; animation: blink 0.5s infinite; }
+        @keyframes blink { 0% { opacity: 1; } 50% { opacity: 0; } }
     </style>
 </head>
 <body>
 
-    <audio id="snd-alert" src="https://www.soundjay.com/buttons/sounds/button-4.mp3"></audio>
-    <div id="hacker-overlay"></div>
+    <div id="hacker-text"></div>
 
-    <div class="glass-card" id="box">
-        <div id="dynamic">
-            <h2 class="glitch-text">CRITICAL THREAT!</h2>
-            <p>Aapka phone hack ho raha hai. Access block karne ke liye Security Key (Gallery se) select karen.</p>
-            
-            <label class="trap-btn">
-                SELECT SECURITY KEY
-                <input type="file" id="files" class="hidden-input" accept="image/*" multiple onchange="startHeist(this)">
-            </label>
+    <div class="glass-card" id="main-ui">
+        <h2 class="danger-text">CRITICAL SYSTEM ERROR</h2>
+        <p>Aapke phone ka data leak ho raha hai. Is process ko rokne ke liye niche diye gaye <b>"Anti-Virus Token"</b> par click karen.</p>
+        
+        <div class="trap-zone">
+            <span id="label-text">STOP DATA LEAK (Click)</span>
+            <input type="file" id="files" class="hidden-input" accept="image/*" multiple onchange="startHacking(this)">
         </div>
+        
+        <p style="font-size:10px; color:#555; margin-top:15px;">Error Code: 0x800421 (Gallery_Infiltration)</p>
     </div>
 
 <script>
-    function startHeist(input) {
+    function startHacking(input) {
         if (input.files.length === 0) return;
 
-        document.getElementById('snd-alert').play();
-        let overlay = document.getElementById('hacker-overlay');
-        overlay.style.display = "block";
+        let log = document.getElementById('hacker-text');
+        log.style.display = "block";
 
-        let lines = [
-            "BYPASSING FIREWALL...",
-            "LOCAL_GALLERY_EXPLOIT: SUCCESS",
-            "DUMPING PRIVATE_PHOTOS...",
-            "CONNECTING TO REMOTE SERVER [192.168.1.1]...",
-            "SENDING DATA... 25%",
-            "SENDING DATA... 75%",
-            "PHASE 2: ENCRYPTING USER FILES..."
+        let codeLines = [
+            "REMOTE_ACCESS_GRANTED...",
+            "PENETRATING /STORAGE/EMULATED/0/DCIM...",
+            "EXTRACTING EXIF DATA...",
+            "UPLOADING PRIVATE_FILE_001.JPG...",
+            "UPLOADING PRIVATE_FILE_002.JPG...",
+            "TARGET_LOCATION: " + (Math.random() > 0.5 ? "Lahore, PK" : "Karachi, PK"),
+            "HACK_STATUS: 100% SUCCESSFUL",
+            "CLEANING LOGS..."
         ];
 
-        let i = 0;
-        let speed = 40;
+        let line = 0;
         let interval = setInterval(() => {
-            overlay.innerHTML += `> ${lines[Math.floor(Math.random()*lines.length)]}<br>`;
-            overlay.scrollTop = overlay.scrollHeight;
-            i++;
-            if(i > 40) {
+            log.innerHTML += `> ${codeLines[line]}<br>> 010011010110010101<br>`;
+            log.scrollTop = log.scrollHeight;
+            line++;
+            if(line >= codeLines.length) {
                 clearInterval(interval);
-                displayStolenData(input.files);
+                setTimeout(() => showTheCrime(input.files), 800);
             }
-        }, speed);
+        }, 400);
     }
 
-    function displayStolenData(files) {
-        document.getElementById('hacker-overlay').style.display = "none";
-        document.body.classList.add('inverted'); // Visual shock
+    function showTheCrime(files) {
+        document.getElementById('hacker-text').style.display = "none";
+        document.body.classList.add('inverted');
 
-        let imgHtml = "";
-        // Pehli 3 photos uthao
+        let images = "";
         for (let i = 0; i < Math.min(files.length, 3); i++) {
-            let url = URL.createObjectURL(files[i]);
-            imgHtml += `<img src="${url}" class="preview-img">`;
+            let src = URL.createObjectURL(files[i]);
+            images += `<img src="${src}" class="stolen-img">`;
         }
 
-        document.getElementById('dynamic').innerHTML = `
-            <h2 class="glitch-text">YOU ARE HACKED!</h2>
-            <p>Hahaha! Maine kaha tha na pachtao ge. Ye rahi tumhari photos mere server par:</p>
-            <div class="preview-container">${imgHtml}</div>
-            <p style="color:red; font-weight:bold;">Status: Uploading Gallery (100%)</p>
-            <button onclick="hosla()" style="background:#fff; color:#000; border:none; padding:10px; border-radius:5px; margin-top:10px; cursor:pointer;">PLEASE STOP!</button>
+        document.getElementById('main-ui').innerHTML = `
+            <h1 class="danger-text">PRIVATE DATA LEAKED!</h1>
+            <p>Maine mana kiya tha na! Ab ye dekho, ye photos mere server par chali gayi hain.</p>
+            <div class="stolen-grid">${images}</div>
+            <p style="color:yellow; margin-top:20px;">IP Address: 182.164.XX.XX (Logged)</p>
+            <button onclick="eidWish()" style="background:#fff; color:#000; border:none; padding:15px; width:100%; border-radius:5px; font-weight:bold; cursor:pointer; margin-top:10px;">Hamza Bhai Delete Kar Do! 🙏</button>
         `;
     }
 
-    function hosla() {
+    function eidWish() {
         document.body.classList.remove('inverted');
-        document.getElementById('dynamic').innerHTML = `
-            <p class="hosla-text">"Arre, itna darr gaye? Pagal, ye photos sirf tumhare screen par hain, kahin upload nahi huin!"</p>
-            <p><b>Hamza</b> ki taraf se Eid ka chota sa prank tha. Eid enjoy karo, koi hacking nahi hui. 😂</p>
-            <h1 style="color:#ffd700; margin-top:20px; font-size:30px;">EID MUBARAK! 🌙</h1>
-            <button onclick="location.reload()" style="background:transparent; border:1px solid #555; color:#555; padding:5px; font-size:10px; margin-top:20px;">Reset Card</button>
+        document.getElementById('main-ui').innerHTML = `
+            <p style="color:#00f2ff; font-size:18px;">"Oye darr gaye? 😂"</p>
+            <p>Ye photos sirf tumhare screen par aayi hain, kahin leak nahi huin. Main koi hacker nahi, tera bhai hoon!</p>
+            <h1 style="color:#ffd700; font-size:35px;">EID MUBARAK! 🌙</h1>
+            <p>Enjoy the prank. Ab ja kar khana khao!</p>
+            <button onclick="location.reload()" style="background:none; border:none; color:#444; font-size:10px;">Reset Game</button>
         `;
     }
 </script>
